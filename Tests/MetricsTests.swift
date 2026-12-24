@@ -197,6 +197,7 @@ struct MetricsTests {
             ("boring-notch", { BoringNotchDesignTests.run(suite) }),
             ("network-fallback", { NetworkFallbackTests.run(suite) }),
             ("lid-pause", { LidPauseTests.run(suite) }),
+            ("claude-code-limits", { ClaudeCodeLimitsTests.run(suite) }),
         ]
         var selected = Set<String>()
         var listOnly = false

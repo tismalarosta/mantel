@@ -123,6 +123,8 @@ struct AgentLimits: Equatable {
         case sessionLog
         /// Asked of the agent on request, which checks the account itself.
         case account
+        /// Saved by Claude Code's limit-pace mod after each reply. // Mantel
+        case claudeCode
     }
 
     let provider: AgentProvider

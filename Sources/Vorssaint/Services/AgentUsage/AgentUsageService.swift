@@ -89,6 +89,7 @@ final class AgentUsageService: ObservableObject {
     private var claudeProfileModified: Date?
     private var claudeAppModified: Date?
     private var claudeAppSamples: [AgentClaudeAppUsage.Sample] = []
+    private var claudeCodeFile = ClaudeCodeLimits.File() // Mantel
     private var shippedPrices: AgentPriceList?
     private var previousLimits: [AgentProvider: AgentLimits] = [:]
     /// Warned windows, each waiting for its renewal.
@@ -680,9 +681,10 @@ final class AgentUsageService: ObservableObject {
     /// saves. Runs on `queue`.
     private func readClaudeApp(now: Date) {
         guard enabled.contains(.claude) else {
-            if store.limits[.claude]?.source == .claudeApp { store.clearLimits(.claude) }
+            if claudeFileLimits { store.clearLimits(.claude) }
             claudeAppModified = nil
             claudeAppSamples = []
+            claudeCodeFile = ClaudeCodeLimits.File() // Mantel
             return
         }
         let url = AgentClaudeAppUsage.historyURL(home: home)
@@ -695,12 +697,19 @@ final class AgentUsageService: ObservableObject {
         // Claude Code's own first request can place the session's start.
         let start = AgentClaudeAppUsage.sessionStart(store.records, samples: claudeAppSamples,
                                                      organization: claudeOrganization)
-        if let limits = AgentClaudeAppUsage.limits(from: claudeAppSamples, now: now, sessionStart: start,
-                                                   organization: claudeOrganization) {
+        let app = AgentClaudeAppUsage.limits(from: claudeAppSamples, now: now, sessionStart: start,
+                                             organization: claudeOrganization)
+        // Mantel: Claude Code's own figures, from the limit-pace mod, when fresher.
+        if let limits = ClaudeCodeLimits.newer(claudeCodeFile.limits(home: home, now: now), app) {
             store.setLimits(limits)
-        } else if store.limits[.claude]?.source == .claudeApp {
+        } else if claudeFileLimits {
             store.clearLimits(.claude)
         }
+    }
+
+    /// Claude limits read from a file on this Mac, which go when it does. // Mantel
+    private var claudeFileLimits: Bool {
+        store.limits[.claude].map { $0.source == .claudeApp || $0.source == .claudeCode } ?? false
     }
 
     // MARK: Prices
