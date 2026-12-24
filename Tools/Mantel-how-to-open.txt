@@ -8,7 +8,7 @@ How to open it
 3. Go to System Settings, Privacy & Security, scroll down and click Open Anyway next to Mantel. Confirm with your password.
 4. Mantel sits in the menu bar. Open its settings, go to Features and switch on what you want. Each feature asks for the permission it needs (Accessibility, Screen Recording).
 
-Mantel is built on Vorssaint. It doesn't update itself, I'll send new versions.
+Mantel is built on Vorssaint. It tells you when there's a new version, and the update button opens the download page. If you want it to update on its own, turn on "Install updates for me" in its settings.
 The code is free (GPL-3.0) and on GitHub: github.com/tismalarosta/mantel
 
 
@@ -22,5 +22,5 @@ Comment l'ouvrir
 3. Va dans Réglages Système, Confidentialité et sécurité, descends et clique sur Ouvrir quand même à côté de Mantel. Confirme avec ton mot de passe.
 4. Mantel est dans la barre des menus. Ouvre ses réglages, va dans Fonctionnalités et active ce que tu veux. Chaque fonctionnalité demande l'autorisation dont elle a besoin (Accessibilité, Enregistrement de l'écran).
 
-Mantel est construite sur Vorssaint. Elle ne se met pas à jour toute seule, je t'enverrai les nouvelles versions.
+Mantel est construite sur Vorssaint. Elle te prévient quand il y a une nouvelle version, et le bouton de mise à jour ouvre la page de téléchargement. Si tu veux qu'elle se mette à jour toute seule, active « Installer les mises à jour pour moi » dans ses réglages.
 Le code est libre (GPL-3.0) et sur GitHub : github.com/tismalarosta/mantel

@@ -23,7 +23,13 @@ Mantel is the shelf above the fireplace: one place for the few tools you keep wi
 | [Ice](https://github.com/jordanbaird/Ice) by Jordan Baird | Hiding menu bar icons behind one icon | GPL-3.0 |
 | [Mac Duo](https://github.com/DhananjayBhosale/MacDuo) by Dhananjay Bhosale | The lid animation: the desktop follows the lid as it closes | MIT |
 
-Plus one thing of its own: **Type Clipboard** types the clipboard as keystrokes, for fields that block pasting.
+Plus three things of its own:
+
+- **Type Clipboard** types the clipboard as keystrokes, for fields that block pasting.
+- **Stay online** keeps the Mac on the best Wi-Fi from your list while the lid is shut, with your iPhone's hotspot as the fallback.
+- **Pause apps with the lid closed** freezes the Dock apps you didn't keep until you open the lid.
+
+The last two only run during a Keep Awake session in closed-lid mode.
 
 Mantel is not affiliated with or endorsed by any of these projects. If something breaks in Mantel, please report it here, not to them.
 
@@ -34,7 +40,7 @@ Mantel is not affiliated with or endorsed by any of these projects. If something
 3. macOS says it can't check the app, because Mantel is not signed by a registered Apple developer. Click Done, then go to System Settings, Privacy & Security, scroll down and click Open Anyway.
 4. Mantel sits in the menu bar. Open its settings, go to Features and switch on what you want. Each feature asks for the permission it needs.
 
-Mantel doesn't update itself: download the new release when there is one.
+Mantel tells you when there is a new version, and its update button opens the download page. Turn on "Install updates for me" in its settings and it installs them itself. Version 1.0 can't do this, so download the latest release once if you still have it.
 
 Needs a Mac with Apple Silicon and macOS 14 or newer.
 
